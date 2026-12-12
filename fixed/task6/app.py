@@ -1,17 +1,3 @@
-from flask import Flask, request, jsonify
-
-app = Flask(__name__)
-USERS = {'1': {'name': 'alice', 'data': 'secret1'},
-         '2': {'name': 'bob', 'data': 'secret2'}}
-
-@app.route('/user/<uid>/data')
-def get_data(uid):
-    auth = request.headers.get('X-User-ID')
-
-    if not auth:
-        return jsonify({'error': 'not authenticated'}), 401
-
-    if auth != uid:
-        return jsonify({'error': 'forbidden'}), 403
-
-    return jsonify({'data': USERS.get(uid, {}).get('data')})
+def write_if_safe(path, content):
+    with open(path, 'x', encoding='utf-8') as f:
+        f.write(content)
